@@ -56,11 +56,11 @@ export default function Listing({ type }: ListingProps) {
   };
 
   const descMap: Record<ListingType, string> = {
-    'most-popular': 'Browse the most popular Korean dramas and Asian series everyone is watching right now. Stream free with English subtitles on DramaIlie.',
-    'popular-ongoing': 'Watch currently airing Korean dramas and popular ongoing Asian shows. New episodes added daily. Free streaming with English subtitles on DramaIlie.',
-    'recently-added': 'Discover the latest Korean dramas, Chinese series, and Asian movies recently added to DramaIlie. New content updated every day.',
-    'genre': `Watch the best ${title} Korean dramas and Asian series online free with English subtitles. Full episodes on DramaIlie.`,
-    'country': `Stream ${title} dramas, movies, and TV series online free with English subtitles. Complete episodes on DramaIlie.`,
+    'most-popular': 'Browse the most popular Korean dramas and Asian series everyone is watching right now. Stream free with English subtitles on Dramalie.',
+    'popular-ongoing': 'Watch currently airing Korean dramas and popular ongoing Asian shows. New episodes added daily. Free streaming with English subtitles on Dramalie.',
+    'recently-added': 'Discover the latest Korean dramas, Chinese series, and Asian movies recently added to Dramalie. New content updated every day.',
+    'genre': `Watch the best ${title} Korean dramas and Asian series online free with English subtitles. Full episodes on Dramalie.`,
+    'country': `Stream ${title} dramas, movies, and TV series online free with English subtitles. Complete episodes on Dramalie.`,
   };
 
   const keywordsMap: Record<ListingType, string> = {
@@ -80,13 +80,13 @@ export default function Listing({ type }: ListingProps) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: seoTitle,
-    url: `https://dramailie.com${basePath}`,
+    url: `https://dramalie.com${basePath}`,
     numberOfItems: data.length,
     itemListElement: data.slice(0, 20).map((show, i) => ({
       '@type': 'ListItem',
       position: (page - 1) * 24 + i + 1,
       name: show.title,
-      url: `https://dramailie.com/show/${show.id}`,
+      url: `https://dramalie.com/show/${show.id}`,
     })),
   } : undefined;
 

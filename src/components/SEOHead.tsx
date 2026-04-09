@@ -1,10 +1,10 @@
 /// <reference types="vite/client" />
 import { Helmet } from 'react-helmet-async';
 
-const SITE_NAME = 'DramaIlie';
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://dramailie.com';
-const DEFAULT_IMAGE = 'https://dramailie.com/android-icon-192x192.png';
-const DEFAULT_DESC = 'Watch Korean dramas, Chinese series, Thai shows, and Asian movies online free with English subtitles. New episodes added daily on DramaIlie.';
+const SITE_NAME = 'Dramalie';
+const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://dramalie.com';
+const DEFAULT_IMAGE = 'https://dramalie.com/android-icon-192x192.png';
+const DEFAULT_DESC = 'Watch Korean dramas, Chinese series, Thai shows, and Asian movies online free with English subtitles. New episodes added daily on Dramalie.';
 
 interface SEOHeadProps {
   title?: string;

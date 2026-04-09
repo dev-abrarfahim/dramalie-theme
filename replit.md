@@ -1,4 +1,4 @@
-# Dramailie
+# Dramalie
 
 A streaming platform web app for browsing and watching dramas and anime.
 

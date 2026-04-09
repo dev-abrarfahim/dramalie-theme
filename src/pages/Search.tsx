@@ -36,7 +36,7 @@ export default function Search() {
     <div className="max-w-[1600px] mx-auto p-4 md:p-6 space-y-8">
       <SEOHead
         title={q ? `Search results for "${q}"` : 'Search Dramas & Shows'}
-        description={q ? `Search results for "${q}" on DramaIlie. Find Asian dramas, movies, and shows.` : 'Search thousands of Asian dramas, Korean shows, Chinese series, and more on DramaIlie.'}
+        description={q ? `Search results for "${q}" on Dramalie. Find Asian dramas, movies, and shows.` : 'Search thousands of Asian dramas, Korean shows, Chinese series, and more on Dramalie.'}
         url={q ? `/search?q=${encodeURIComponent(q)}` : '/search'}
         noIndex={!!q}
       />

@@ -24,9 +24,9 @@ interface PWAInstallState {
   dismissLater: () => void;
 }
 
-const DISMISS_KEY = 'dramailie_install_dismissed';
-const PAGE_COUNT_KEY = 'dramailie_page_count';
-const SESSION_START_KEY = 'dramailie_session_start';
+const DISMISS_KEY = 'dramalie_install_dismissed';
+const PAGE_COUNT_KEY = 'dramalie_page_count';
+const SESSION_START_KEY = 'dramalie_session_start';
 
 const DISMISS_TTL = 7 * 24 * 60 * 60 * 1000;
 const MIN_TIME_MS = 90_000;

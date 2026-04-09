@@ -1,5 +1,5 @@
 /**
- * Sitemap Generator for DramaIlie
+ * Sitemap Generator for Dramalie
  *
  * Fetches show data from the API and generates XML sitemap files.
  * Run with: npm run sitemap
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
-const SITE_URL = process.env.VITE_SITE_URL || 'https://dramailie.com';
+const SITE_URL = process.env.VITE_SITE_URL || 'https://dramalie.com';
 const API_BASE = 'https://drama-api-ivory.vercel.app';
 const TODAY = new Date().toISOString().split('T')[0];
 

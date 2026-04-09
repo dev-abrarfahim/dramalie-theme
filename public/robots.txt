@@ -12,7 +12,7 @@ Allow: /search
 Disallow: /search?*
 Disallow: /*?*
 
-Sitemap: https://dramailie.com/sitemap.xml
+Sitemap: https://dramalie.com/sitemap.xml
 
 # Google Image Bot
 User-agent: Googlebot-Image

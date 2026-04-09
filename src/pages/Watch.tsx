@@ -5,7 +5,7 @@ import { useStreamQuery, useDramaDetailsQuery } from '../hooks/useQueries';
 import { FALLBACK_IMAGE, getDramaIdFromEpisodeId, getEpisodeNumber } from '../services/api';
 import SEOHead from '../components/SEOHead';
 
-const WATCH_HISTORY_KEY = 'dramailie_watch_history';
+const WATCH_HISTORY_KEY = 'dramalie_watch_history';
 
 function cleanTitle(title: string): string {
   return title.replace(/\s*\|.*$/i, '').trim();
@@ -69,8 +69,8 @@ export default function Watch() {
     ? `Watch ${drama.title} Episode ${currentEpNum} Online Free`
     : `Watch ${episodeTitle} Online Free`;
   const watchDesc = drama
-    ? `Watch ${drama.title} Episode ${currentEpNum} online free with English subtitles on DramaIlie. Stream the latest episodes of ${drama.title} in HD.`
-    : `Watch Episode ${currentEpNum} online free with English subtitles on DramaIlie.`;
+    ? `Watch ${drama.title} Episode ${currentEpNum} online free with English subtitles on Dramalie. Stream the latest episodes of ${drama.title} in HD.`
+    : `Watch Episode ${currentEpNum} online free with English subtitles on Dramalie.`;
   const watchImage = drama?.image || stream?.meta?.image;
 
   const seoKeywords = drama
@@ -89,7 +89,7 @@ export default function Watch() {
     partOfSeries: {
       '@type': 'TVSeries',
       name: drama.title,
-      url: `https://dramailie.com/show/${dramaId}`,
+      url: `https://dramalie.com/show/${dramaId}`,
     },
   } : undefined;
 
@@ -97,8 +97,8 @@ export default function Watch() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dramailie.com' },
-      { '@type': 'ListItem', position: 2, name: drama.title, item: `https://dramailie.com/show/${dramaId}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dramalie.com' },
+      { '@type': 'ListItem', position: 2, name: drama.title, item: `https://dramalie.com/show/${dramaId}` },
       { '@type': 'ListItem', position: 3, name: `Episode ${currentEpNum}` },
     ],
   } : undefined;

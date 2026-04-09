@@ -1,4 +1,4 @@
-# DramaIlie – Korean Drama Streaming Platform
+# Dramalie – Korean Drama Streaming Platform
 
 <div align="center">
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
@@ -8,7 +8,7 @@ A modern, responsive web application for streaming Korean dramas, Chinese series
 
 ## 🚀 Live Demo
 
-[View Live App](https://dramailie.com) | [AI Studio Project](https://ai.studio/apps/85cf3678-2015-4a1c-9cf7-6a714a8f4aee)
+[View Live App](https://dramalie.com) | [AI Studio Project](https://ai.studio/apps/85cf3678-2015-4a1c-9cf7-6a714a8f4aee)
 
 ## ✨ Features
 

@@ -19,7 +19,7 @@ import ShowCard from '../components/ShowCard';
 import { SkeletonShowCard } from '../components/SkeletonCard';
 import SEOHead from '../components/SEOHead';
 
-const WATCH_HISTORY_KEY = 'dramailie_watch_history';
+const WATCH_HISTORY_KEY = 'dramalie_watch_history';
 const HERO_AUTO_ROTATE_INTERVAL_MS = 5000; // 5 seconds
 
 function getWatchHistory(): EpisodeItem[] {
@@ -102,11 +102,11 @@ export default function Home() {
   const siteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'DramaIlie',
-    url: 'https://dramailie.com',
+    name: 'Dramalie',
+    url: 'https://dramalie.com',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://dramailie.com/search?q={search_term_string}',
+      target: 'https://dramalie.com/search?q={search_term_string}',
       'query-input': 'required name=search_term_string',
     },
   };

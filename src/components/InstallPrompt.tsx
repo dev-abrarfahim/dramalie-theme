@@ -18,7 +18,7 @@ export default function InstallPrompt() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Install DramaIlie"
+        aria-label="Install Dramalie"
         className="fixed z-[61]
                    left-0 right-0 bottom-0 w-full max-w-md mx-auto
                    bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700
@@ -39,13 +39,13 @@ export default function InstallPrompt() {
         <div className="flex items-center gap-3 mb-3">
           <img
             src="/apple-icon.png"
-            alt="DramaIlie"
+            alt="Dramalie"
             width={44}
             height={44}
             className="w-11 h-11 rounded-xl shrink-0"
           />
           <div>
-            <p className="font-bold text-gray-900 dark:text-white text-sm leading-tight">DramaIlie</p>
+            <p className="font-bold text-gray-900 dark:text-white text-sm leading-tight">Dramalie</p>
             <p className="text-xs text-gray-500 dark:text-gray-400">Free Asian Drama Streaming</p>
           </div>
         </div>
@@ -73,8 +73,8 @@ function AndroidDesktopPrompt({
     <>
       <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-snug">
         {platform === 'desktop'
-          ? 'Install DramaIlie as a desktop app for a faster, distraction-free experience.'
-          : 'Add DramaIlie to your home screen for a faster, app-like experience.'}
+          ? 'Install Dramalie as a desktop app for a faster, distraction-free experience.'
+          : 'Add Dramalie to your home screen for a faster, app-like experience.'}
       </p>
       <div className="flex gap-2">
         <button
@@ -99,7 +99,7 @@ function IOSInstructions({ onClose }: { onClose: () => void }) {
   return (
     <>
       <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 leading-snug">
-        Install DramaIlie on your iPhone for a fast, full-screen experience:
+        Install Dramalie on your iPhone for a fast, full-screen experience:
       </p>
       <ol className="space-y-2 mb-4">
         <li className="flex items-center gap-2.5 text-sm text-gray-700 dark:text-gray-300">

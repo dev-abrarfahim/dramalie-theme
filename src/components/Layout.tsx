@@ -29,7 +29,7 @@ function useDebounce<T>(value: T, delay: number): T {
 export default function Layout() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('dramailie_dark') === 'true';
+      return localStorage.getItem('dramalie_dark') === 'true';
     }
     return false;
   });
@@ -49,7 +49,7 @@ export default function Layout() {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('dramailie_dark', String(isDarkMode));
+    localStorage.setItem('dramalie_dark', String(isDarkMode));
   }, [isDarkMode]);
 
   useEffect(() => {

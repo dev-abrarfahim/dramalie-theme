@@ -25,18 +25,18 @@ export default function Logo({ size = 'md', showText = true, className = '' }: L
     <Link
       to="/"
       className={`flex items-center gap-2.5 group select-none ${className}`}
-      aria-label="DramaIlie – Go to homepage"
+      aria-label="Dramalie – Go to homepage"
     >
       <img
         src="/apple-icon.png"
-        alt="DramaIlie"
+        alt="Dramalie"
         width={size === 'lg' ? 44 : size === 'sm' ? 28 : 36}
         height={size === 'lg' ? 44 : size === 'sm' ? 28 : 36}
         className={`${imgSize[size]} object-contain rounded-lg group-hover:scale-105 transition-transform duration-200 shrink-0`}
       />
       {showText && (
         <span className={`${textSize[size]} font-black tracking-tighter text-gray-900 dark:text-white group-hover:opacity-75 transition-opacity duration-200`}>
-          DRAMAILIE
+          DRAMALIE
         </span>
       )}
     </Link>

@@ -55,8 +55,8 @@ export default function ShowDetails() {
 
   const genreNames = drama.genres.map(g => g.name).join(', ');
   const metaDesc = drama.description
-    ? `Watch ${drama.title} online free with English subtitles. ${drama.description.slice(0, 110).trim()}… Stream full episodes on DramaIlie.`
-    : `Watch ${drama.title} online free with English subtitles.${genreNames ? ` ${genreNames}.` : ''} All episodes streaming free on DramaIlie.`;
+    ? `Watch ${drama.title} online free with English subtitles. ${drama.description.slice(0, 110).trim()}… Stream full episodes on Dramalie.`
+    : `Watch ${drama.title} online free with English subtitles.${genreNames ? ` ${genreNames}.` : ''} All episodes streaming free on Dramalie.`;
 
   const seoKeywords = [
     drama.title,
@@ -75,7 +75,7 @@ export default function ShowDetails() {
     alternateName: drama.otherName,
     description: drama.description,
     image: drama.image || FALLBACK_IMAGE,
-    url: `https://dramailie.com/show/${id}`,
+    url: `https://dramalie.com/show/${id}`,
     genre: drama.genres.map(g => g.name),
     countryOfOrigin: drama.country,
     datePublished: drama.released,
@@ -88,8 +88,8 @@ export default function ShowDetails() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dramailie.com' },
-      ...(firstGenre ? [{ '@type': 'ListItem', position: 2, name: firstGenre.name, item: `https://dramailie.com/genre/${firstGenre.id}` }] : []),
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dramalie.com' },
+      ...(firstGenre ? [{ '@type': 'ListItem', position: 2, name: firstGenre.name, item: `https://dramalie.com/genre/${firstGenre.id}` }] : []),
       { '@type': 'ListItem', position: firstGenre ? 3 : 2, name: drama.title },
     ],
   };

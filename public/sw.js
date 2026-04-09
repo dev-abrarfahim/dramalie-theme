@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dramailie-v1';
+const CACHE_NAME = 'dramalie-v1';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',

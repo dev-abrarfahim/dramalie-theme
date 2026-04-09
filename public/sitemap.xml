@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://dramailie.com/sitemap-static.xml</loc>
+    <lastmod>2026-01-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://dramailie.com/sitemap-shows.xml</loc>
+    <lastmod>2026-01-01</lastmod>
+  </sitemap>
+</sitemapindex>

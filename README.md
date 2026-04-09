@@ -1,15 +1,10 @@
 # Dramalie – Korean Drama Streaming Platform
 
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
 A modern, responsive web application for streaming Korean dramas, Chinese series, Thai shows, and Asian movies with English subtitles. Built with React, TypeScript, and Vite, featuring a clean UI, dark/light theme, PWA support, and SEO optimization.
 
 ## 🚀 Live Demo
 
-[View Live App](https://dramalie.com) | [AI Studio Project](https://ai.studio/apps/85cf3678-2015-4a1c-9cf7-6a714a8f4aee)
-
+[View Live App](https://dramalie.com)
 ## ✨ Features
 
 - **Spotlight Carousel** – Auto‑rotating hero section with featured dramas

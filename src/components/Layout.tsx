@@ -335,7 +335,6 @@ export default function Layout() {
             <Link to="/recently-added" className="hover:text-gray-900 dark:hover:text-gray-200">Recent</Link>
             <Link to="/search" className="hover:text-gray-900 dark:hover:text-gray-200">Search</Link>
             <Link to="/popular-ongoing" className="hover:text-gray-900 dark:hover:text-gray-200">Ongoing</Link>
-            <a href="#" className="hover:text-gray-900 dark:hover:text-gray-200">Schedule</a>
             <a href="#" className="hover:text-gray-900 dark:hover:text-gray-200">Donate &lt;3</a>
           </div>
         </div>

@@ -70,6 +70,19 @@ export function getEpisodeNumber(episodeId: string): number {
   return match ? parseInt(match[1], 10) : 1;
 }
 
+/**
+ * Removes external site branding from episode/show descriptions.
+ * Strips patterns like "- Asianc - Dramacool:" or "Dramacool:" from titles/descriptions.
+ */
+export function cleanDescription(text: string): string {
+  if (!text) return text;
+  return text
+    .replace(/\s*[-–]\s*(asianc|dramacool|dramanice|dramafever|kissasian|myasiantv|asianhdplay)\s*[-–:]\s*/gi, ': ')
+    .replace(/\s*(asianc|dramacool|dramanice|dramafever|kissasian|myasiantv|asianhdplay)\s*[-–:]\s*/gi, '')
+    .replace(/\s*[-–]\s*(asianc|dramacool|dramanice|dramafever|kissasian|myasiantv|asianhdplay)\s*$/gi, '')
+    .trim();
+}
+
 export interface SpotlightItem {
   title: string;
   image: string;

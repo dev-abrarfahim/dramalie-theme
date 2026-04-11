@@ -13,6 +13,7 @@ const Watch = lazy(() => import('./pages/Watch'));
 const ShowDetails = lazy(() => import('./pages/ShowDetails'));
 const Listing = lazy(() => import('./pages/Listing'));
 const Search = lazy(() => import('./pages/Search'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageLoader() {
   return (
@@ -37,6 +38,7 @@ function App() {
             <Route path="genre/:slug" element={<Listing type="genre" />} />
             <Route path="country/:slug" element={<Listing type="country" />} />
             <Route path="search" element={<Search />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

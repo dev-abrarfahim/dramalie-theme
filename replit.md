@@ -10,7 +10,6 @@ A streaming platform web app for browsing and watching dramas and anime.
 - **Routing:** React Router 7
 - **Icons:** Lucide React
 - **Animations:** Motion (Framer Motion)
-- **AI Integration:** Google Gemini API (`@google/genai`)
 
 ## Project Layout
 
@@ -19,8 +18,10 @@ A streaming platform web app for browsing and watching dramas and anime.
   main.tsx         - App entry point
   App.tsx          - Root component with routes
   index.css        - Global styles / Tailwind
-  /components      - Reusable UI components (Layout, etc.)
-  /pages           - Page components (Home, ShowDetails, Watch)
+  /components      - Reusable UI components (Layout, Toast, ShowCard, etc.)
+  /pages           - Page components (Home, ShowDetails, Watch, Listing, Search, NotFound)
+  /services        - API service layer (api.ts)
+  /hooks           - Custom React hooks (useQueries, useFetch, usePWAInstall)
 index.html         - HTML template
 vite.config.ts     - Vite config (port 5000, all hosts allowed)
 package.json       - Dependencies and scripts
@@ -32,10 +33,6 @@ package.json       - Dependencies and scripts
 npm install
 npm run dev        # Starts on port 5000
 ```
-
-## Environment Variables
-
-- `GEMINI_API_KEY` - Required for Google Gemini AI features
 
 ## Deployment
 

@@ -15,8 +15,8 @@
  * - Error and empty state handling
  */
 import { useState } from 'react';
-import { useParams, useLocation } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
+import { useParams, useLocation, Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, AlertCircle, Play, List } from 'lucide-react';
 import { useListingQuery } from '../hooks/useQueries';
 import ShowCard from '../components/ShowCard';
 import { SkeletonShowCard } from '../components/SkeletonCard';
@@ -140,28 +140,86 @@ export default function Listing({ type }: ListingProps) {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {loading && !data
-              ? Array.from({ length: 24 }).map((_, i) => <SkeletonShowCard key={i} />)
-              : data?.length === 0
-                ? (
-                    <div className="col-span-full text-center py-20 text-gray-500 dark:text-gray-400">
-                      No results found.
+          {/* Country: thumbnail-free list view */}
+          {type === 'country' ? (
+            <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              {loading && !data
+                ? Array.from({ length: 12 }).map((_, i) => (
+                    <div key={i} className="flex items-center gap-4 p-4 animate-pulse">
+                      <div className="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded shrink-0" />
+                      <div className="flex-1 h-4 bg-gray-200 dark:bg-gray-700 rounded" />
+                      <div className="w-16 h-4 bg-gray-200 dark:bg-gray-700 rounded" />
                     </div>
-                  )
-                : data?.map(show => (
-                    <ShowCard
-                      key={show.id}
-                      id={show.id}
-                      title={show.title}
-                      image={show.image}
-                      type={show.type}
-                      year={show.year}
-                      episode={show.episode}
-                      linkPrefix={type === 'recently-added' ? '/watch' : '/show'}
-                    />
-                  ))}
-          </div>
+                  ))
+                : data?.length === 0
+                  ? (
+                      <div className="text-center py-20 text-gray-500 dark:text-gray-400">
+                        No results found.
+                      </div>
+                    )
+                  : data?.map((show, idx) => (
+                      <Link
+                        key={show.id}
+                        to={`/show/${show.id}`}
+                        className="flex items-center gap-4 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors group"
+                      >
+                        {/* Row number */}
+                        <span className="w-8 text-xs font-bold text-gray-400 dark:text-gray-500 shrink-0 text-center">
+                          {(page - 1) * 24 + idx + 1}
+                        </span>
+
+                        {/* Play icon */}
+                        <div className="w-8 h-8 rounded bg-gray-100 dark:bg-gray-800 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 flex items-center justify-center shrink-0 transition-colors">
+                          <Play className="w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-blue-500 fill-current transition-colors" />
+                        </div>
+
+                        {/* Title */}
+                        <span className="flex-1 text-sm font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                          {show.title}
+                        </span>
+
+                        {/* Meta badges */}
+                        <div className="flex items-center gap-2 shrink-0 text-[10px] font-bold text-gray-500 dark:text-gray-400">
+                          {show.type && (
+                            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">{show.type}</span>
+                          )}
+                          {show.episode && (
+                            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded flex items-center gap-0.5">
+                              <List className="w-3 h-3" /> {show.episode}
+                            </span>
+                          )}
+                          {show.year && (
+                            <span className="hidden sm:inline px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">{show.year}</span>
+                          )}
+                        </div>
+                      </Link>
+                    ))}
+            </div>
+          ) : (
+            /* Default grid view for all other listing types */
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+              {loading && !data
+                ? Array.from({ length: 24 }).map((_, i) => <SkeletonShowCard key={i} />)
+                : data?.length === 0
+                  ? (
+                      <div className="col-span-full text-center py-20 text-gray-500 dark:text-gray-400">
+                        No results found.
+                      </div>
+                    )
+                  : data?.map(show => (
+                      <ShowCard
+                        key={show.id}
+                        id={show.id}
+                        title={show.title}
+                        image={show.image}
+                        type={show.type}
+                        year={show.year}
+                        episode={show.episode}
+                        linkPrefix={type === 'recently-added' ? '/watch' : '/show'}
+                      />
+                    ))}
+            </div>
+          )}
 
           {/* Pagination */}
           {!loading && data && data.length > 0 && (

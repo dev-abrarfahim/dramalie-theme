@@ -2,8 +2,9 @@ import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 import { Play, SkipForward, SkipBack, LightbulbOff, Flag, Share2, Plus, Eye, List, X, Search, AlertCircle } from 'lucide-react';
 import { useStreamQuery, useDramaDetailsQuery } from '../hooks/useQueries';
-import { FALLBACK_IMAGE, getDramaIdFromEpisodeId, getEpisodeNumber } from '../services/api';
+import { FALLBACK_IMAGE, getDramaIdFromEpisodeId, getEpisodeNumber, cleanDescription } from '../services/api';
 import SEOHead from '../components/SEOHead';
+import Toast from '../components/Toast';
 
 const WATCH_HISTORY_KEY = 'dramalie_watch_history';
 
@@ -28,6 +29,7 @@ export default function Watch() {
   const [activeServer, setActiveServer] = useState(0);
   const [epFilter, setEpFilter] = useState('');
   const [autoNext, setAutoNext] = useState(false);
+  const [showToast, setShowToast] = useState(false);
 
   const dramaId = getDramaIdFromEpisodeId(id!);
   const currentEpNum = getEpisodeNumber(id!);
@@ -115,6 +117,32 @@ export default function Watch() {
     if (nextEp) navigate(`/watch/${nextEp.episodeId}`);
   }, [nextEp, navigate]);
 
+  /** Copy current URL to clipboard and show a toast notification */
+  const handleShare = useCallback(async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        // Fallback for older browsers / non-HTTPS
+        const el = document.createElement('textarea');
+        el.value = url;
+        el.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      }
+      // Optional: brief haptic feedback on mobile
+      if (navigator.vibrate) navigator.vibrate(40);
+      // Show toast, then auto-hide after 2.5 s
+      setShowToast(true);
+      setTimeout(() => setShowToast(false), 2500);
+    } catch {
+      // Silently fail — clipboard permission denied, etc.
+    }
+  }, []);
+
   return (
     <div className={`max-w-[1600px] mx-auto p-4 md:p-6 transition-colors ${lightsOff ? 'bg-black' : ''}`}>
       <SEOHead
@@ -136,8 +164,8 @@ export default function Watch() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-50">
         {/* Left Column: Video & Info */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Video Player */}
-          <div className="w-full bg-black rounded-xl overflow-hidden" style={{ aspectRatio: '16 / 9', position: 'relative' }}>
+          {/* Video Player — 16:9 responsive wrapper, overflow clipped */}
+          <div className="w-full bg-black rounded-xl overflow-hidden relative" style={{ paddingTop: '56.25%' }}>
             {streamLoading ? (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin" />
@@ -151,9 +179,9 @@ export default function Watch() {
               <iframe
                 src={iframeUrl}
                 className="absolute inset-0 w-full h-full border-0 outline-none"
-                allowFullScreen
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allow="fullscreen; autoplay; encrypted-media"
                 title={stream?.title ? cleanTitle(stream.title) : 'Video Player'}
+                style={{ pointerEvents: 'auto' }}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -225,7 +253,7 @@ export default function Watch() {
                 <Flag className="w-4 h-4" /> Report
               </button>
               <button
-                onClick={() => navigator.clipboard?.writeText(window.location.href)}
+                onClick={handleShare}
                 className="p-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-md text-gray-600 dark:text-gray-300 flex items-center gap-1 text-sm font-medium"
               >
                 <Share2 className="w-4 h-4" /> Share
@@ -234,7 +262,7 @@ export default function Watch() {
           </div>
 
           {stream?.meta?.description && (
-            <p className="text-sm text-gray-600 dark:text-gray-300">{stream.meta.description}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-300">{cleanDescription(stream.meta.description)}</p>
           )}
 
           {/* Show Info Card */}
@@ -260,9 +288,12 @@ export default function Watch() {
                   loading="lazy"
                   decoding="async"
                 />
-                <button className="w-full py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-md text-sm font-bold flex items-center justify-center gap-2 transition-colors dark:text-white">
+                <Link
+                  to={`/show/${dramaId}`}
+                  className="w-full py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-md text-sm font-bold flex items-center justify-center gap-2 transition-colors dark:text-white"
+                >
                   DETAILS <Plus className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
               <div className="flex-1">
                 <Link to={`/show/${dramaId}`} className="text-2xl font-bold text-gray-900 dark:text-white mb-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors block">{drama.title}</Link>
@@ -360,6 +391,9 @@ export default function Watch() {
           </div>
         </div>
       </div>
+
+      {/* Floating toast notification — fixed, no layout shift */}
+      <Toast message="Link copied to clipboard!" show={showToast} />
     </div>
   );
 }
